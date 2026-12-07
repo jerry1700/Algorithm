@@ -6,7 +6,7 @@ for _ in range(7):
     if num % 2 == 1:
         odd.append(num)
 
-if len(odd) == 0:
+if not odd:
     print(-1)
 else:
     print(sum(odd))
