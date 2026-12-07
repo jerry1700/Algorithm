@@ -1,6 +1,6 @@
 N, X = map(int, input().split())
-A = list(map(int, input().split()))
+nums = list(map(int, input().split()))
 
-for i in A:
-    if i < X:
-        print(i, end = " ")
+answer = [nums[i] for i in range(N) if nums[i] < X]
+
+print(*answer)
