@@ -1,16 +1,10 @@
-import sys
+N = int(input())
+stars = [[" "] * (2 * N - 1) for _ in range(N)]
 
-def input():
-    return sys.stdin.readline().rstrip()
+for i in range(N):
+    for x in range(i + 1):
+        stars[i][N - 1 - x] = "*"
+        stars[i][N - 1 + x] = "*"
 
-def solve(N):
-    return [("*" * (2 * i - 1)).rjust(N + i - 1) for i in range(1, N + 1)]
-
-def main():
-    N = int(input())
-
-    answer = solve(N)
-    print(*answer, sep = "\n")
-
-if __name__ == "__main__":
-    main()
+for i in range(N):
+    print("".join(stars[i]).rstrip())
