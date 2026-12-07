@@ -1,19 +1,12 @@
-import sys
+A, B = map(int, input().split())
 
-def input():
-    return sys.stdin.readline().rstrip()
+cnt = abs(A - B) - 1
+start = min(A, B)
 
-def solve(a, b):
-    start, end = min(a, b), max(a, b)
-    between = list(range(start + 1, end))
-    return len(between), between
-
-def main():
-    a, b = map(int, input().split())
-
-    answer = solve(a, b)
-    print(answer[0])
-    print(*answer[1])
-
-if __name__ == "__main__":
-    main()
+if A == B:
+    print(0)
+    print()
+else:
+    print(cnt)
+    for i in range(start + 1, start + cnt + 1):
+        print(i, end = " ")
