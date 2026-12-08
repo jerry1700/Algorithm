@@ -1,18 +1,9 @@
-import sys
+cnt = [0] * 201
+N = int(input())
+nums = list(map(int, input().split()))
+v = int(input())
 
-def input():
-    return sys.stdin.readline().rstrip()
+for n in nums:
+    cnt[n + 100] += 1
 
-def solve(nums, v):
-    return nums.count(v)
-
-def main():
-    N = int(input())
-    nums = list(map(int, input().split()))
-    v = int(input())
-
-    answer = solve(nums, v)
-    print(answer)
-
-if __name__ == "__main__":
-    main()
+print(cnt[v + 100])
