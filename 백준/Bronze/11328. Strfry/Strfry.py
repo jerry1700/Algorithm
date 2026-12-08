@@ -1,33 +1,18 @@
-import sys
+N = int(input())
+start = ord("a")
 
-def input():
-    return sys.stdin.readline().rstrip()
+for _ in range(N):
+    s1, s2 = map(str, input().split())
+    list1 = [0] * 26
+    list2 = [0] * 26
 
-def solve(case):
-    result = []
+    for s in s1:
+        list1[ord(s) - start] += 1
 
-    for i, j in case:
-        asc1 = [0] * (ord("z") - ord("a") + 1)
-        for a in i:
-            asc1[ord(a) - ord("a")] += 1
+    for s in s2:
+        list2[ord(s) - start] += 1
 
-        asc2 = [0] * (ord("z") - ord("a") + 1)
-        for b in j:
-            asc2[ord(b) - ord("a")] += 1
-
-        if asc1 == asc2:
-            result.append("Possible")
-        else:
-            result.append("Impossible")
-
-    return result
-
-def main():
-    N = int(input())
-    case = [input().split() for i in range(N)]
-
-    answer = solve(case)
-    print(*answer, sep = "\n")
-
-if __name__ == "__main__":
-    main()
+    if list1 == list2:
+        print("Possible")
+    else:
+        print("Impossible")
