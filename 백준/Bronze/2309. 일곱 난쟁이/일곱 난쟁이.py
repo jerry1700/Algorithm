@@ -1,24 +1,14 @@
-import sys
+peoples = [int(input()) for _ in range(9)]
+sub_peoples = sum(peoples) - 100
 
-def input():
-    return sys.stdin.readline()
+for i in range(8):
+    for j in range(i + 1, 9):
+        if peoples[i] + peoples[j] == sub_peoples:
+            x, y = i, j
+            break
 
-def solve(heights):
-    bye = sum(heights) - 100
+peoples.pop(y)
+peoples.pop(x)
+peoples.sort()
 
-    for i in range(9):
-        for j in range(i + 1, 9):
-            if heights[i] + heights[j] == bye:
-                heights.pop(j)
-                heights.pop(i)
-                return sorted(heights)
-
-def main():
-    heights = [int(input()) for i in range(9)]
-
-    answer = solve(heights)
-    print(*answer, sep = "\n")
-    
-
-if __name__ == "__main__":
-    main()
+print(*peoples, sep = "\n")
