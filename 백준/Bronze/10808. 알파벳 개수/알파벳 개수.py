@@ -1,19 +1,7 @@
-import sys
+S = input()
+alphabet = [0] * 26
 
-def input():
-    return sys.stdin.readline().rstrip()
+for s in S:
+    alphabet[ord(s) - 97] += 1
 
-def solve(text):
-    asc = [0] * (ord("z") - ord("a") + 1)
-    for i in text:
-        asc[ord(i) - ord("a")] += 1
-    return asc
-
-def main():
-    text = input()
-
-    answer = solve(text)
-    print(*answer)
-
-if __name__ == "__main__":
-    main()
+print(*alphabet)
