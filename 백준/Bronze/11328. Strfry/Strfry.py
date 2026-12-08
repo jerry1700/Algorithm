@@ -2,7 +2,7 @@ N = int(input())
 start = ord("a")
 
 for _ in range(N):
-    s1, s2 = map(str, input().split())
+    s1, s2 = input().split()
     list1 = [0] * 26
     list2 = [0] * 26
 
