@@ -1,6 +1,6 @@
-L = int(input())
+T = int(input())
 
-for _ in range(L):
+for _ in range(T):
     keylogger = input()
     left = []
     right = []
