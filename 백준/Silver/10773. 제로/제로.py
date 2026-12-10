@@ -5,8 +5,7 @@ for _ in range(K):
     num = int(input())
 
     if num == 0:
-        if stack:
-            stack.pop()
+        stack.pop()
     else:
         stack.append(num)
 
