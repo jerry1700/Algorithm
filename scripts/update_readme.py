@@ -15,13 +15,18 @@ README = ROOT / "README.md"
 START = "<!-- STATS:START -->"
 END = "<!-- STATS:END -->"
 
-# 플랫폼별: (폴더명, 표시명, 난이도 정렬 순서, 난이도 라벨 함수)
-PLATFORMS = [
-    ("백준", "백준", ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Ruby"], lambda d: d),
-    ("프로그래머스", "프로그래머스", ["0", "1", "2", "3", "4", "5"], lambda d: f"Lv.{d}"),
-    ("SQL", "SQL (프로그래머스)", ["1", "2", "3", "4", "5"], lambda d: f"Lv.{d}"),
-    ("SWEA", "SWEA", ["D1", "D2", "D3", "D4", "D5"], lambda d: d),
-    ("LeetCode", "LeetCode", ["Easy", "Medium", "Hard"], lambda d: d),
+# 플랫폼별 난이도 정렬 순서와 라벨 함수
+PLATFORMS = {
+    "백준": (["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Ruby"], lambda d: d),
+    "프로그래머스": (["0", "1", "2", "3", "4", "5"], lambda d: f"Lv.{d}"),
+    "SWEA": (["D1", "D2", "D3", "D4", "D5"], lambda d: d),
+    "LeetCode": (["Easy", "Medium", "Hard"], lambda d: d),
+}
+
+# 분류별: (폴더명, 표 제목)
+CATEGORIES = [
+    ("Algorithm", "🧩 Algorithm"),
+    ("SQL", "🗄 SQL"),
 ]
 
 
@@ -32,9 +37,8 @@ def sort_key(order):
     return key
 
 
-def count_platform(folder, order, label):
+def count_platform(base, order, label):
     """플랫폼 폴더를 훑어 (총 문제 수, '난이도 n · 난이도 n' 문자열)을 돌려준다."""
-    base = ROOT / folder
     if not base.is_dir():
         return 0, ""
 
@@ -62,20 +66,30 @@ def count_languages():
 
 
 def build_table():
-    rows, grand = [], 0
-    for folder, display, order, label in PLATFORMS:
-        total, detail = count_platform(folder, order, label)
-        if total:
-            rows.append(f"| [{display}](./{folder}) | {total} | {detail} |")
-            grand += total
+    """분류마다 플랫폼별 표를 만들고, 맨 아래에 전체 합계를 붙인다."""
+    blocks, grand = [], 0
+    for category, title in CATEGORIES:
+        rows, subtotal = [], 0
+        for platform, (order, label) in PLATFORMS.items():
+            total, detail = count_platform(ROOT / category / platform, order, label)
+            if total:
+                rows.append(f"| [{platform}](./{category}/{platform}) | {total} | {detail} |")
+                subtotal += total
+        if not rows:
+            continue
 
-    lines = [
-        "| 플랫폼 | 문제 수 | 난이도별 |",
-        "| --- | --- | --- |",
-        *rows,
-        f"| **합계** | **{grand}** | |",
-    ]
-    return "\n".join(lines), grand
+        blocks.append("\n".join([
+            f"### {title}",
+            "",
+            "| 플랫폼 | 문제 수 | 난이도별 |",
+            "| --- | --- | --- |",
+            *rows,
+            f"| **소계** | **{subtotal}** | |",
+        ]))
+        grand += subtotal
+
+    blocks.append(f"**전체 합계: {grand}문제**")
+    return "\n\n".join(blocks), grand
 
 
 def main():

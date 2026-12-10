@@ -10,14 +10,24 @@
 
 <!-- STATS:START -->
 
+### 🧩 Algorithm
+
 | 플랫폼 | 문제 수 | 난이도별 |
 | --- | --- | --- |
-| [백준](./백준) | 218 | Bronze 91 · Silver 94 · Gold 33 |
-| [프로그래머스](./프로그래머스) | 47 | Lv.0 3 · Lv.1 10 · Lv.2 28 · Lv.3 6 |
-| [SQL (프로그래머스)](./SQL) | 25 | Lv.1 2 · Lv.2 8 · Lv.3 6 · Lv.4 8 · Lv.5 1 |
-| [SWEA](./SWEA) | 5 | D2 1 · D3 3 · D4 1 |
-| [LeetCode](./LeetCode) | 5 | Easy 4 · Medium 1 |
-| **합계** | **300** | |
+| [백준](./Algorithm/백준) | 218 | Bronze 91 · Silver 94 · Gold 33 |
+| [프로그래머스](./Algorithm/프로그래머스) | 47 | Lv.0 3 · Lv.1 10 · Lv.2 28 · Lv.3 6 |
+| [SWEA](./Algorithm/SWEA) | 5 | D2 1 · D3 3 · D4 1 |
+| [LeetCode](./Algorithm/LeetCode) | 5 | Easy 4 · Medium 1 |
+| **소계** | **275** | |
+
+### 🗄 SQL
+
+| 플랫폼 | 문제 수 | 난이도별 |
+| --- | --- | --- |
+| [프로그래머스](./SQL/프로그래머스) | 25 | Lv.1 2 · Lv.2 8 · Lv.3 6 · Lv.4 8 · Lv.5 1 |
+| **소계** | **25** | |
+
+**전체 합계: 300문제**
 
 <!-- STATS:END -->
 
@@ -29,22 +39,24 @@
 
 ```
 Algorithm/
-├── 백준/              # Bronze · Silver · Gold
-├── 프로그래머스/        # 알고리즘 · Lv.0 ~ Lv.5
-├── SQL/               # 프로그래머스 SQL · Lv.1 ~ Lv.5
-├── SWEA/              # D2 · D3 · D4
-└── LeetCode/          # Easy · Medium
+├── Algorithm/            # 알고리즘 풀이
+│   ├── 백준/             # Bronze · Silver · Gold
+│   ├── 프로그래머스/       # Lv.0 ~ Lv.3
+│   ├── SWEA/             # D2 · D3 · D4
+│   └── LeetCode/         # Easy · Medium
+└── SQL/                  # SQL 풀이
+    └── 프로그래머스/       # Lv.1 ~ Lv.5
 ```
-
-> BaekjoonHub는 SQL 풀이도 `프로그래머스/`에 커밋하지만, 푸시될 때마다 GitHub Actions가 `.sql` 풀이를 `SQL/`로 자동으로 옮깁니다.
 
 각 문제 폴더는 **풀이 코드**와 **문제 설명(README.md)**으로 구성되어 있습니다.
 
 ```
-백준/Gold/15686. 치킨 배달/
+Algorithm/백준/Gold/15686. 치킨 배달/
 ├── 치킨 배달.py
 └── README.md
 ```
+
+> BaekjoonHub · LeetHub는 풀이를 저장소 최상위의 플랫폼 폴더에 커밋합니다. 푸시될 때마다 GitHub Actions가 `.sql` 풀이는 `SQL/`로, 나머지는 `Algorithm/`으로 자동으로 옮깁니다.
 
 ---
 
