@@ -19,6 +19,7 @@ END = "<!-- STATS:END -->"
 PLATFORMS = [
     ("백준", "백준", ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Ruby"], lambda d: d),
     ("프로그래머스", "프로그래머스", ["0", "1", "2", "3", "4", "5"], lambda d: f"Lv.{d}"),
+    ("SQL", "SQL (프로그래머스)", ["1", "2", "3", "4", "5"], lambda d: f"Lv.{d}"),
     ("SWEA", "SWEA", ["D1", "D2", "D3", "D4", "D5"], lambda d: d),
     ("LeetCode", "LeetCode", ["Easy", "Medium", "Hard"], lambda d: d),
 ]

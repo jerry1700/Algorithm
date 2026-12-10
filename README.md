@@ -13,7 +13,8 @@
 | 플랫폼 | 문제 수 | 난이도별 |
 | --- | --- | --- |
 | [백준](./백준) | 218 | Bronze 91 · Silver 94 · Gold 33 |
-| [프로그래머스](./프로그래머스) | 72 | Lv.0 3 · Lv.1 12 · Lv.2 36 · Lv.3 12 · Lv.4 8 · Lv.5 1 |
+| [프로그래머스](./프로그래머스) | 47 | Lv.0 3 · Lv.1 10 · Lv.2 28 · Lv.3 6 |
+| [SQL (프로그래머스)](./SQL) | 25 | Lv.1 2 · Lv.2 8 · Lv.3 6 · Lv.4 8 · Lv.5 1 |
 | [SWEA](./SWEA) | 5 | D2 1 · D3 3 · D4 1 |
 | [LeetCode](./LeetCode) | 5 | Easy 4 · Medium 1 |
 | **합계** | **300** | |
@@ -29,10 +30,13 @@
 ```
 Algorithm/
 ├── 백준/              # Bronze · Silver · Gold
-├── 프로그래머스/        # Lv.0 · Lv.1 · Lv.2 · Lv.3
+├── 프로그래머스/        # 알고리즘 · Lv.0 ~ Lv.5
+├── SQL/               # 프로그래머스 SQL · Lv.1 ~ Lv.5
 ├── SWEA/              # D2 · D3 · D4
 └── LeetCode/          # Easy · Medium
 ```
+
+> BaekjoonHub는 SQL 풀이도 `프로그래머스/`에 커밋하지만, 푸시될 때마다 GitHub Actions가 `.sql` 풀이를 `SQL/`로 자동으로 옮깁니다.
 
 각 문제 폴더는 **풀이 코드**와 **문제 설명(README.md)**으로 구성되어 있습니다.
 
@@ -47,7 +51,7 @@ Algorithm/
 ## 🛠 사용 언어
 
 * **Python 3** — 전체 풀이의 대부분
-* **SQL** — 프로그래머스 SQL 고득점 Kit
+* **SQL** — 프로그래머스 SQL 고득점 Kit ([SQL](./SQL) 폴더)
 
 ---
 

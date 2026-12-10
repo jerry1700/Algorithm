@@ -17,6 +17,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: SQL 풀이 분리
+        run: python3 scripts/separate_sql.py
+
       - name: 풀이 현황 집계
         run: python3 scripts/update_readme.py
 
@@ -25,11 +28,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if git diff --quiet README.md; then
+          git add -A README.md 프로그래머스 SQL
+          if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
             exit 0
           fi
 
-          git add README.md
-          git commit -m "docs: 풀이 현황 자동 갱신"
+          git commit -m "chore: SQL 풀이 분리 및 풀이 현황 자동 갱신"
           git push
