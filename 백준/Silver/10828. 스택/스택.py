@@ -3,22 +3,23 @@ stack = []
 
 for _ in range(N):
     op = list(input().split())
+    order = op[0]
 
-    if op[0] == "push":
+    if order == "push":
         stack.append(int(op[1]))
-    elif op[0] == "pop":
+    elif order == "pop":
         if stack:
             print(stack.pop())
         else:
             print(-1)
-    elif op[0] == "size":
+    elif order == "size":
         print(len(stack))
-    elif op[0] == "empty":
+    elif order == "empty":
         if stack:
             print(0)
         else:
             print(1)
-    elif op[0] == "top":
+    elif order == "top":
         if stack:
             print(stack[-1])
         else:
