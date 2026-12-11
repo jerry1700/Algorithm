@@ -1,33 +1,23 @@
-import sys
+n = int(input())
+sequence = [int(input()) for _ in range(n)]
+nums = list(range(n, 0, -1))
+num_list = []
+can = True
+answer = []
 
-def input():
-    return sys.stdin.readline().rstrip()
+for s in sequence:
+    while not num_list or num_list[-1] < s:
+        num_list.append(nums.pop())
+        answer.append("+")
 
-def solve(nums):
-    stack = []
-    answer = []
-    start = 1
-
-    for t in nums:
-        while start <= t:
-            stack.append(start)
-            answer.append("+")
-            start += 1
-
-        if not (stack and stack[-1] == t):
-            return "NO"
-        
-        stack.pop()
+    if num_list[-1] == s:
+        num_list.pop()
         answer.append("-")
+    else:
+        can = False
+        break
 
-    return "\n".join(answer)
-
-def main():
-    n = int(input())
-    nums = [int(input()) for _ in range(n)]
-
-    answer = solve(nums)
-    print(answer)
-
-if __name__ == "__main__":
-    main()
+if can:
+    print(*answer, sep = "\n")
+else:
+    print("NO")
