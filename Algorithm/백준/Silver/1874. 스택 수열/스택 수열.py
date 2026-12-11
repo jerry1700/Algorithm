@@ -1,17 +1,19 @@
 n = int(input())
 sequence = [int(input()) for _ in range(n)]
-nums = list(range(n, 0, -1))
-num_list = []
-can = True
+
+stack = []
 answer = []
+next_num = 1
+can = True
 
 for s in sequence:
-    while not num_list or num_list[-1] < s:
-        num_list.append(nums.pop())
+    while next_num <= s:
+        stack.append(next_num)
         answer.append("+")
+        next_num += 1
 
-    if num_list[-1] == s:
-        num_list.pop()
+    if stack and stack[-1] == s:
+        stack.pop()
         answer.append("-")
     else:
         can = False
