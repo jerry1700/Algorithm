@@ -1,33 +1,21 @@
-import sys
 from collections import deque
 
-def input():
-    return sys.stdin.readline().rstrip()
+N, M = map(int, input().split())
+nums = deque(range(1, N + 1))
+idx = list(map(int, input().split()))
+answer = 0
 
-def solve(N, place):
-    start = deque(range(1, N + 1))
-    cnt = 0
+for i in idx:
+    left = nums.index(i)
+    right = len(nums) - left
 
-    for i in place:
-        while True:
-            if i == start[0]:
-                start.popleft()
-                break
-            elif len(start) - start.index(i) - 1 >= start.index(i):
-                start.append(start.popleft())
-                cnt += 1
-            else:
-                start.appendleft(start.pop())
-                cnt += 1
+    if left < right:
+        nums.rotate(-left)
+        nums.popleft()
+        answer += left
+    else:
+        nums.rotate(right)
+        nums.popleft()
+        answer += right
 
-    return cnt
-
-def main():
-    N, M = map(int, input().split())
-    place = list(map(int, input().split()))
-
-    answer = solve(N, place)
-    print(answer)
-
-if __name__ == "__main__":
-    main()
+print(answer)
