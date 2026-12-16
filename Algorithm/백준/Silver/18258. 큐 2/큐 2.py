@@ -1,50 +1,25 @@
 import sys
+from collections import deque
 
 def input():
     return sys.stdin.readline().rstrip()
 
-def solve(N):
-    q = []
-    output = []
-    head = 0
+N = int(input())
+q = deque()
 
-    for _ in range(N):
-        order = input().split()
-        op = order[0]
+for _ in range(N):
+    op = input().split()
+    order = op[0]
 
-        if op == "push":
-            q.append(order[1])
-        elif op == "pop":
-            if head < len(q):
-                output.append(q[head])
-                head += 1
-            else:
-                output.append(-1)
-        elif op == "size":
-            output.append(len(q) - head)
-        elif op == "empty":
-            if head < len(q):
-                output.append(0)
-            else:
-                output.append(1)
-        elif op == "front":
-            if head < len(q):
-                output.append(q[head])
-            else:
-                output.append(-1)
-        else:
-            if head < len(q):
-                output.append(q[-1])
-            else:
-                output.append(-1)
-    
-    return output
-
-def main():
-    N = int(input())
-    
-    answer = solve(N)
-    sys.stdout.write("\n".join(map(str, answer)) + "\n")
-
-if __name__ == "__main__":
-    main()
+    if order == "push":
+        q.append(int(op[1]))
+    elif order == "pop":
+        print(q.popleft() if q else -1)
+    elif order == "size":
+        print(len(q))
+    elif order == "empty":
+        print(0 if q else 1)
+    elif order == "front":
+        print(q[0] if q else -1)
+    elif order == "back":
+        print(q[-1] if q else -1)
