@@ -1,11 +1,11 @@
 import sys
 from collections import deque
 
-def input():
-    return sys.stdin.readline().rstrip()
+input = sys.stdin.readline
 
 N = int(input())
 q = deque()
+answer = []
 
 for _ in range(N):
     op = input().split()
@@ -14,12 +14,14 @@ for _ in range(N):
     if order == "push":
         q.append(int(op[1]))
     elif order == "pop":
-        print(q.popleft() if q else -1)
+        answer.append(q.popleft() if q else -1)
     elif order == "size":
-        print(len(q))
+        answer.append(len(q))
     elif order == "empty":
-        print(0 if q else 1)
+        answer.append(0 if q else 1)
     elif order == "front":
-        print(q[0] if q else -1)
+        answer.append(q[0] if q else -1)
     elif order == "back":
-        print(q[-1] if q else -1)
+        answer.append(q[-1] if q else -1)
+
+print(*answer, sep = "\n")
