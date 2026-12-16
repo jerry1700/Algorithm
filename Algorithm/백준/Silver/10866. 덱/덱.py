@@ -1,42 +1,28 @@
-import sys
 from collections import deque
 
-def input():
-    return sys.stdin.readline().strip()
+N = int(input())
+q = deque()
+answer = []
 
-def solve(N):
-    que = deque()
-    output = []
+for _ in range(N):
+    ops = input().split()
+    order = ops[0]
 
-    for _ in range(N):
-        order = input().split()
-        op = order[0]
+    if order == "push_front":
+        q.appendleft(int(ops[1]))
+    elif order == "push_back":
+        q.append(int(ops[1]))
+    elif order == "pop_front":
+        answer.append(q.popleft() if q else -1)
+    elif order == "pop_back":
+        answer.append(q.pop() if q else -1)
+    elif order == "size":
+        answer.append(len(q))
+    elif order == "empty":
+        answer.append(0 if q else 1)
+    elif order == "front":
+        answer.append(q[0] if q else -1)
+    elif order == "back":
+        answer.append(q[-1] if q else -1)
 
-        if op == "push_front":
-            que.appendleft(order[1])
-        elif op == "push_back":
-            que.append(order[1])
-        elif op == "pop_front":
-            output.append(que.popleft() if que else -1)
-        elif op == "pop_back":
-            output.append(que.pop() if que else -1)
-        elif op == "size":
-            output.append(len(que))
-        elif op == "empty":
-            output.append(0 if que else 1)
-        elif op == "front":
-            output.append(que[0] if que else -1)
-        else:
-            output.append(que[-1] if que else -1)
-
-    return output
-
-
-def main():
-    N = int(input())
-    
-    answer = solve(N)
-    print(*answer, sep = "\n")
-
-if __name__ == "__main__":
-    main()
+print("\n".join(map(str, answer)))
