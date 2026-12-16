@@ -1,11 +1,10 @@
 from collections import deque
 
 N = int(input())
-card = deque(range(1, N + 1))
+q = deque(range(1, N + 1))
 
-while len(card) > 1:
-    card.popleft()
-    if card:
-        card.rotate(-1)
+while len(q) > 1:
+    q.popleft()
+    q.append(q.popleft())
 
-print(card[0])
+print(q[0])
