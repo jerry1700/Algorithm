@@ -1,33 +1,21 @@
-import sys
-input = sys.stdin.readline
+from collections import deque
 
 N = int(input())
+q = deque()
 
-quene = []
-for i in range(N):
-    order = input().rstrip()
+for _ in range(N):
+    op = input().split()
+    order = op[0]
 
-    if order[:4] == "push":
-        quene.append(order[5:])
+    if order == "push":
+        q.append(int(op[1]))
     elif order == "pop":
-        if quene:
-            print(quene.pop(0))
-        else:
-            print(-1)
+        print(q.popleft() if q else -1)
     elif order == "size":
-        print(len(quene))
+        print(len(q))
     elif order == "empty":
-        if quene:
-            print(0)
-        else:
-            print(1)
+        print(0 if q else 1)
     elif order == "front":
-        if quene:
-            print(quene[0])
-        else:
-            print(-1)
-    else:
-        if quene:
-            print(quene[-1])
-        else:
-            print(-1)
+        print(q[0] if q else -1)
+    elif order == "back":
+        print(q[-1] if q else -1)
