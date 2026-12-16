@@ -11,11 +11,10 @@ for i in idx:
 
     if left < right:
         nums.rotate(-left)
-        nums.popleft()
-        answer += left
     else:
         nums.rotate(right)
-        nums.popleft()
-        answer += right
+        
+    nums.popleft()
+    answer += min(left, right)
 
 print(answer)
