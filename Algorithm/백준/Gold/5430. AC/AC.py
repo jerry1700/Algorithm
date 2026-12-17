@@ -11,25 +11,22 @@ for _ in range(T):
     p = input()
     n = int(input())
     nums = input()[1:-1]
-    nums = deque(nums.split(",")) if n else deque([])
+    nums = deque(nums.split(",")) if n else deque()
     rev = False
     error = False
 
     for op in p:
         if op == "R":
-            if rev:
-                rev = False
-            else:
-                rev = True
+            rev = not rev
         elif op == "D":
-            if nums:
-                if rev:
-                    nums.pop()
-                else:
-                    nums.popleft()
-            else:
+            if not nums:
                 error = True
                 break
+
+            if rev:
+                nums.pop()
+            else:
+                nums.popleft()
 
     if error:
         answer.append("error")
