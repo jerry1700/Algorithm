@@ -1,18 +1,21 @@
-T = int(input())
+N = int(input())
 
-for test in range(1, T + 1):
-    text = input()
+answer = []
+pairs = {")": "(", "]": "["}
 
+for _ in range(N):
+    ps = input()
     stack = []
-    for i in text:
-        if i == "(":
-            stack.append(i)
-        elif stack and i == ")" and stack[-1] == "(":
-            stack.pop()
-        elif i == ")":
-            stack.append(i)
 
-    if stack:
-        print("NO")
-    else:
-        print("YES")
+    for s in ps:
+        if s in ")]":
+            if stack and stack[-1] == pairs[s]:
+                stack.pop()
+            else:
+                stack.append(s)
+        else:
+            stack.append(s)
+
+    answer.append("YES" if not stack else "NO")
+
+print(*answer, sep="\n")
