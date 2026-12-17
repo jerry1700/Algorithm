@@ -1,5 +1,4 @@
 N = int(input())
-
 answer = []
 
 for _ in range(N):
@@ -7,14 +6,14 @@ for _ in range(N):
     stack = []
 
     for s in ps:
-        if s == ")":
-            if stack and stack[-1] == "(":
-                stack.pop()
-            else:
-                stack.append(s)
-        else:
+        if s == "(":
             stack.append(s)
-
-    answer.append("YES" if not stack else "NO")
+        elif stack:
+            stack.pop()
+        else:
+            answer.append("NO")
+            break
+    else:
+        answer.append("YES" if not stack else "NO")
 
 print(*answer, sep="\n")
