@@ -1,15 +1,14 @@
 N = int(input())
 
 answer = []
-pairs = {")": "(", "]": "["}
 
 for _ in range(N):
     ps = input()
     stack = []
 
     for s in ps:
-        if s in ")]":
-            if stack and stack[-1] == pairs[s]:
+        if s == ")":
+            if stack and stack[-1] == "(":
                 stack.pop()
             else:
                 stack.append(s)
