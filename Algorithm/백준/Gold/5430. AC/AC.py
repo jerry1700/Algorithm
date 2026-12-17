@@ -4,36 +4,39 @@ from collections import deque
 def input():
     return sys.stdin.readline().rstrip()
 
-def solve(p, nums):
-    deq = deque(nums.split(",")) if nums else deque()
-    reverse_flag = False
+T = int(input())
+answer = []
 
-    for order in p:
-        if order == "R":
-            reverse_flag = not reverse_flag
-        elif order == "D":
-            if not deq:
-                return "error"
-            if reverse_flag:
-                deq.pop()
+for _ in range(T):
+    p = input()
+    n = int(input())
+    nums = input()[1:-1]
+    nums = deque(nums.split(",")) if n else deque([])
+    rev = False
+    error = False
+
+    for op in p:
+        if op == "R":
+            if rev:
+                rev = False
             else:
-                deq.popleft()
+                rev = True
+        elif op == "D":
+            if nums:
+                if rev:
+                    nums.pop()
+                else:
+                    nums.popleft()
+            else:
+                error = True
+                break
+
+    if error:
+        answer.append("error")
+    else:
+        if rev:
+            nums.reverse()
         
-    if reverse_flag:
-        deq.reverse()
-    
-    return "[" + ",".join(deq) + "]"
+        answer.append("[" + ",".join(nums) + "]")
 
-def main():
-    T = int(input())
-
-    for _ in range(T):
-        p = input()
-        n = int(input())
-        nums = input()[1:-1]
-
-        answer = solve(p, nums)
-        print(answer)
-
-if __name__ == "__main__":
-    main()
+print(*answer, sep="\n")
