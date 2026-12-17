@@ -6,16 +6,10 @@ for _ in range(N):
     stack = []
 
     for w in word:
-        if w == "A":
-            if stack and stack[-1] == "A":
-                stack.pop()
-            else:
-                stack.append(w)
-        elif w == "B":
-            if stack and stack[-1] == "B":
-                stack.pop()
-            else:
-                stack.append(w)
+        if stack and stack[-1] == w:
+            stack.pop()
+        else:
+            stack.append(w)
 
     if not stack:
         answer += 1
