@@ -1,46 +1,30 @@
-import sys
+answer = []
 
-def input():
-    return sys.stdin.readline().rstrip()
+while True:
+    s = input()
 
-def solve(test):
+    if s == ".":
+        break
+
     stack = []
 
-    for text in test:
-        if text == "(":
-            stack.append(text)
-        elif text == ")":
-            if stack:
-                if stack[-1] == "(":
-                    stack.pop()
-                else:
-                    stack.append(text)
+    for i in s:
+        if i in "([":
+            stack.append(i)
+        elif i == ")":
+            if stack and stack[-1] == "(":
+                stack.pop()
             else:
-                return "no"
-        elif text == "[":
-            stack.append(text)
-        elif text == "]":
-            if stack:
-                if stack[-1] == "[":
-                    stack.pop()
-                else:
-                    stack.append(text)
+                stack.append(i)
+        elif i == "]":
+            if stack and stack[-1] == "[":
+                stack.pop()
             else:
-                return "no"
-    
+                stack.append(i)
+
     if stack:
-        return "no"
+        answer.append("no")
     else:
-        return "yes"
+        answer.append("yes")
 
-def main():
-    while True:
-        test = list(input())
-        if test == ["."]:
-            break
-
-        answer = solve(test)
-        print(answer)
-
-if __name__ == "__main__":
-    main()
+print(*answer, sep="\n")
