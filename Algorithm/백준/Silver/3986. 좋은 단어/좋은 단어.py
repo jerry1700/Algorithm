@@ -1,31 +1,23 @@
-import sys
+N = int(input())
+answer = 0
 
-def input():
-    return sys.stdin.readline().rstrip()
+for _ in range(N):
+    word = input()
+    stack = []
 
-def solve(words):
-    cnt = 0
-
-    for word in words:
-        stack = []
-
-        for w in word:
-            if stack and stack[-1] == w:
+    for w in word:
+        if w == "A":
+            if stack and stack[-1] == "A":
                 stack.pop()
             else:
                 stack.append(w)
-        
-        if not stack:
-            cnt += 1
+        elif w == "B":
+            if stack and stack[-1] == "B":
+                stack.pop()
+            else:
+                stack.append(w)
 
-    return cnt
+    if not stack:
+        answer += 1
 
-def main():
-    N = int(input())
-    words = [input() for _ in range(N)]
-
-    answer = solve(words)
-    print(answer)
-
-if __name__ == "__main__":
-    main()
+print(answer)
