@@ -1,0 +1,39 @@
+import sys
+from collections import deque
+
+def input():
+    return sys.stdin.readline().rstrip()
+
+T = int(input())
+answer = []
+
+for _ in range(T):
+    p = input()
+    n = int(input())
+    nums = input()[1:-1]
+    nums = deque(nums.split(",")) if n else deque()
+    rev = False
+    error = False
+
+    for op in p:
+        if op == "R":
+            rev = not rev
+        elif op == "D":
+            if not nums:
+                error = True
+                break
+
+            if rev:
+                nums.pop()
+            else:
+                nums.popleft()
+
+    if error:
+        answer.append("error")
+    else:
+        if rev:
+            nums.reverse()
+        
+        answer.append("[" + ",".join(nums) + "]")
+
+print(*answer, sep="\n")
