@@ -1,4 +1,5 @@
 answer = []
+pairs = {")": "(", "]": "["}
 
 while True:
     s = input()
@@ -7,24 +8,18 @@ while True:
         break
 
     stack = []
+    valid = True
 
-    for i in s:
-        if i in "([":
-            stack.append(i)
-        elif i == ")":
-            if stack and stack[-1] == "(":
-                stack.pop()
-            else:
-                stack.append(i)
-        elif i == "]":
-            if stack and stack[-1] == "[":
-                stack.pop()
-            else:
-                stack.append(i)
+    for c in s:
+        if c in "([":
+            stack.append(c)
+        elif c in ")]":
+            if not stack or stack[-1] != pairs[c]:
+                valid = False
+                break
 
-    if stack:
-        answer.append("no")
-    else:
-        answer.append("yes")
+            stack.pop()
+
+    answer.append("yes" if valid and not stack else "no")
 
 print(*answer, sep="\n")
